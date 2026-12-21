@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ghiggifotos</title>
-<meta name="claude:search" content="Site de fotografia esportiva ghiggifotos. A pessoa busca o evento ou a cidade e vai para o álbum. Fundo branco, foto de corrida no topo com corte diagonal, grade de capas dos eventos e agenda. Também: portfólio, galeria de corridas.">
+<meta name="claude:search" content="Site de fotografia esportiva ghiggifotos. A pessoa busca o evento ou a cidade e vai para o álbum. Fundo preto, foto de corrida no topo com corte diagonal, último evento em destaque, grade de capas e próximos eventos. Também: portfólio, galeria de corridas.">
 <meta name="description" content="Encontre suas fotos de corridas, treinos e pedais na Serra Gaúcha. Escolha o evento e veja o álbum completo.">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#000000">
 <meta property="og:title" content="ghiggifotos">
 <meta property="og:description" content="Você em movimento. Ache suas fotos.">
 <meta property="og:type" content="website">
@@ -33,12 +33,12 @@ function rastrear(nome, dados){
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
 <style>
-/* Fundo branco, uma foto no topo com corte diagonal e as capas inteiras em grade. Ver DESIGN.md */
-:root{color-scheme:light;--tinta:#16191C;--azul:#2F8CFF;--cinza:#5B636A;--linha:#E6E8EA;--suave:#F4F5F6;--lado:max(20px,calc((100vw - 1240px)/2))}
+/* Fundo preto, uma foto no topo com corte diagonal, último evento em destaque e capas em grade. Ver DESIGN.md */
+:root{color-scheme:dark;--fundo:#000;--texto:#fff;--tinta:#16191C;--azul:#2F8CFF;--cinza:#A9B0B6;--linha:#2B3035;--suave:#17191C;--suave2:#24282C;--lado:max(20px,calc((100vw - 1240px)/2))}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:#fff;color:var(--tinta);font:400 16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--fundo);color:var(--texto);font:400 16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 h1,h2{margin:0;font-weight:700;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}
 h1{font-size:clamp(34px,3.7vw,52px)}
@@ -48,32 +48,32 @@ h2{font-size:clamp(24px,2.1vw,30px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:48px;padding:0 24px;border:0;border-radius:10px;background:var(--azul);color:var(--tinta);font:700 16px/1 Archivo,Arial,sans-serif;cursor:pointer;transition:background .2s}
 .btn:hover{background:#62A9FF}
 
-.capa{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);min-height:clamp(440px,40vw,620px)}
+.capa{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);min-height:clamp(400px,34vw,560px)}
 .lado{display:flex;flex-direction:column;padding:22px 0 40px var(--lado)}
 .marca{display:inline-flex;align-items:center;gap:8px;font-size:20px;font-weight:800;letter-spacing:-.02em}
 .texto{margin:auto 0;padding:32px 0;max-width:500px}
 .texto p{margin:14px 0 26px;color:var(--cinza);font-size:18px}
-.busca{display:flex;gap:6px;padding:6px;border:1px solid #C9CED2;border-radius:14px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.busca{display:flex;gap:6px;padding:6px;border:1px solid #4A5157;border-radius:14px;background:var(--suave);transition:border-color .2s,box-shadow .2s}
 .busca:focus-within{border-color:var(--azul);box-shadow:0 0 0 3px #2F8CFF33}
-.busca input{flex:1;border:0;outline:0;background:none;color:var(--tinta);font:400 16px Archivo,Arial,sans-serif;padding:0 12px}
+.busca input{flex:1;border:0;outline:0;background:none;color:var(--texto);font:400 16px Archivo,Arial,sans-serif;padding:0 12px}
 .busca input::placeholder{color:var(--cinza);opacity:1}
 .foto-topo{overflow:hidden;clip-path:polygon(13% 0,100% 0,100% 100%,0 100%)}
 .foto-topo img{display:block;width:100%;height:100%;object-fit:cover;object-position:46% 40%;position:absolute;inset:0}
 .foto-topo{position:relative}
-.menu{position:absolute;z-index:1;top:16px;right:var(--lado);display:flex;gap:4px;padding:4px;border-radius:12px;background:#fff}
+.menu{position:absolute;z-index:1;top:16px;right:var(--lado);display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--fundo)}
 .menu a{padding:9px 14px;border-radius:8px;font-weight:600;font-size:15px}
-.menu a:hover{background:var(--suave)}
+.menu a:hover{background:var(--suave2)}
 
 section{padding:clamp(40px,5vw,72px) var(--lado) 0}
 .cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}
 .filtros{display:flex;flex-wrap:wrap;gap:6px}
-.chip{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--suave);color:var(--tinta);font:600 15px Archivo,Arial,sans-serif;cursor:pointer;transition:background .2s}
-.chip:hover{background:#E6E9EB}
-.chip[aria-pressed=true]{background:var(--tinta);color:#fff}
+.chip{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--suave);color:var(--texto);font:600 15px Archivo,Arial,sans-serif;cursor:pointer;transition:background .2s}
+.chip:hover{background:var(--suave2)}
+.chip[aria-pressed=true]{background:#fff;color:var(--tinta)}
 .grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
 .album{display:flex;flex-direction:column}
 .arte{position:relative;display:block;aspect-ratio:7/5;border-radius:12px;overflow:hidden;background:var(--suave)}
-.arte::after{content:"";position:absolute;inset:0;border-radius:12px;box-shadow:inset 0 0 0 1px #16191C1A}
+.arte::after{content:"";position:absolute;inset:0;border-radius:12px;box-shadow:inset 0 0 0 1px #FFFFFF1F}
 .arte img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .album:hover .arte img{transform:scale(1.035)}
 .album:hover .nome{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--azul)}
@@ -81,18 +81,29 @@ section{padding:clamp(40px,5vw,72px) var(--lado) 0}
 .meta{display:block;margin-top:4px;color:var(--cinza);font-size:15px}
 .novo{display:inline-block;margin-right:8px;padding:0 8px;border-radius:6px;background:var(--azul);color:var(--tinta);font-weight:700;font-size:13px;line-height:1.6}
 .mais{display:flex;justify-content:center;margin-top:36px}
-.mais .btn{background:var(--suave)}.mais .btn:hover{background:#E6E9EB}
-.sem-arte{display:grid;place-items:center;height:100%;font-weight:800;font-size:44px;color:#B9C0C5}
+.mais .btn{background:var(--suave);color:var(--texto)}.mais .btn:hover{background:var(--suave2)}
+.sem-arte{display:grid;place-items:center;height:100%;font-weight:800;font-size:44px;color:#4A5157}
 .vazio{grid-column:1/-1;margin:0;padding:32px 0;color:var(--cinza);font-size:18px}
+
+.destaque{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;border-radius:16px;overflow:hidden;background:var(--suave)}
+.destaque .arte,.destaque .arte::after{border-radius:0}
+.destaque:hover .arte img{transform:scale(1.02)}
+.destaque:hover .btn{background:#62A9FF}
+.info{display:block;padding:clamp(24px,4vw,56px)}
+.info .rotulo{display:block;margin-bottom:12px;color:#6FB0FF;font-weight:700;font-size:16px}
+.info h2{font-size:clamp(26px,2.9vw,40px)}
+.info .meta{margin:12px 0 26px;font-size:17px}
 
 .datas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin-top:22px}
 .datas div{padding:18px 20px;border-radius:12px;background:var(--suave)}
-.datas .nome{margin-top:4px}
+.datas strong{font-size:22px;letter-spacing:-.02em}
+.datas .nome{margin-top:6px}
+.datas a.nome:hover{text-decoration:underline;text-underline-offset:4px}
 
-footer{margin-top:clamp(56px,6vw,88px);background:var(--tinta);color:#fff;padding:clamp(40px,4vw,60px) var(--lado) 28px}
+footer{margin-top:clamp(56px,6vw,88px);background:#0E1012;color:#fff;padding:clamp(40px,4vw,60px) var(--lado) 28px}
 .org{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
 .org p{margin:8px 0 0;color:#B8BEC3;max-width:52ch}
-.fim{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;margin-top:clamp(36px,4vw,56px);padding-top:20px;border-top:1px solid #33393E;color:#B8BEC3;font-size:15px}
+.fim{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;margin-top:clamp(36px,4vw,56px);padding-top:20px;border-top:1px solid var(--linha);color:#B8BEC3;font-size:15px}
 .fim nav{display:flex;gap:24px}
 .fim a{padding:10px 0;font-weight:600;color:#fff}
 .fim a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -106,6 +117,8 @@ footer{margin-top:clamp(56px,6vw,88px);background:var(--tinta);color:#fff;paddin
   .foto-topo{order:1;height:62vw;clip-path:polygon(0 0,100% 0,100% 100%,0 88%)}
   .texto{order:2;margin:0;max-width:none;padding:22px var(--lado) 0}
   .texto p{font-size:17px;margin:8px 0 18px}
+  .destaque{grid-template-columns:minmax(0,1fr)}
+  .info{padding:20px 20px 22px}.info .rotulo{margin-bottom:6px}.info .meta{margin:8px 0 18px;font-size:16px}.info .btn{width:100%}
   .grade{gap:24px 14px}
   .nome{font-size:16px;margin-top:10px}.meta{font-size:14px}
 }
@@ -131,12 +144,13 @@ footer{margin-top:clamp(56px,6vw,88px);background:var(--tinta);color:#fff;paddin
   </div>
   <div class="foto-topo"><img src="miniaturas/topo.jpg" alt="Corredora em estrada de terra ao lado de um vinhedo"></div>
   <nav class="menu" aria-label="Principal">
-    <a href="#albuns">Álbuns</a><a href="#agenda" id="menu-agenda" hidden>Agenda</a><a href="#organizadores">Organizadores</a>
+    <a href="#albuns">Álbuns</a><a href="#agenda" id="menu-agenda" hidden>Próximos eventos</a><a href="#organizadores">Organizadores</a>
     <a class="fixo" href="https://www.instagram.com/ghiggifotos/" target="_blank" rel="noopener">Instagram</a>
   </nav>
 </header>
 
 <main>
+  <section id="ultimo" aria-label="Último evento" hidden></section>
   <section id="albuns" aria-labelledby="t-albuns">
     <div class="cab"><h2 id="t-albuns">Álbuns</h2><div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo"></div></div>
     <div class="grade" id="lista"></div>
@@ -161,7 +175,9 @@ footer{margin-top:clamp(56px,6vw,88px);background:var(--tinta);color:#fff;paddin
 /* ============================================================
    CONFIGURAÇÃO
    Eventos: primeira aba da planilha (Data, Evento, Tipo, Plataforma, Link, Imagem e, se quiser, Cidade).
-   Agenda: aba "Agenda" (Data, Horário, Evento, Cidade, Tipo, Link); só mostra de hoje em diante.
+     A data decide onde o evento aparece: já aconteceu = Álbuns (o mais recente vai em destaque);
+     data futura = Próximos eventos (o link é opcional). No próprio dia, vira álbum se já tiver link.
+   Agenda: aba "Agenda" (Data, Horário, Evento, Cidade, Tipo, Link); soma aos Próximos eventos.
    Fotos: pasta "miniaturas", listadas em miniaturas/lista.json como
      { "AAAA-MM-DD-nome-do-evento": "arquivo.jpg" }
    A coluna Imagem da planilha, se preenchida, tem prioridade.
@@ -222,7 +238,7 @@ const CIDADES = {
 const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const PLURAL = { Corrida: 'Corridas', Treino: 'Treinos', Passeio: 'Passeios' };
 const $ = id => document.getElementById(id);
-let todos = [], miniaturas = {}, filtroTipo = 'Todos', termo = '', limite = 12;
+let todos = [], proximos = [], agenda = [], miniaturas = {}, filtroTipo = 'Todos', termo = '', limite = 12;
 
 /* ---------- utilitários ---------- */
 function lerCSV(texto){
@@ -247,7 +263,17 @@ function lerCSV(texto){
 function paraData(txt){
   const m = String(txt || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
   if (!m) return null;
-  return new Date(+m[3], +m[2] - 1, +m[1]);
+  const d = new Date(+m[3], +m[2] - 1, +m[1]);
+  /* recusa datas que não existem, como 31/02 */
+  return d.getDate() === +m[1] && d.getMonth() === +m[2] - 1 ? d : null;
+}
+
+function hoje(){ const d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+
+/* data futura, ou hoje ainda sem álbum */
+function ehProximo(e){
+  const h = hoje();
+  return e.data > h || (+e.data === +h && !e.link);
 }
 
 function normalizar(s){
@@ -314,8 +340,11 @@ function montar(linhas){
   const iImagem = cab.includes("imagem") ? cab.indexOf("imagem") : 5;
   return linhas.map(l => ({
     data: paraData(l[0]), dataTxt: (l[0] || '').trim(), nome: (l[1] || '').trim(), tipo: (l[2] || '').trim() || 'Evento',
-    plataforma: (l[3] || '').trim(), link: (l[4] || '').trim(), imagemPlanilha: urlImagem(l[iImagem]), cidade: (iCidade < 0 ? '' : l[iCidade] || '').trim()
-  })).filter(e => e.nome && e.data && /^https?:\/\//i.test(e.link))
+    plataforma: (l[3] || '').trim(), link: /^https?:\/\//i.test((l[4] || '').trim()) ? l[4].trim() : '', imagemPlanilha: urlImagem(l[iImagem]), cidade: (iCidade < 0 ? '' : l[iCidade] || '').trim()
+  })).filter(e => {
+    if (e.nome && !e.data && normalizar(e.dataTxt) !== 'data') console.warn('Evento com data inválida, não exibido:', e.dataTxt, e.nome);
+    return e.nome && e.data && (e.link || ehProximo(e));
+  })
     .map(e => Object.assign(e, { cidade: e.cidade || CIDADES[chaveEvento(e)] || "" }))
     .sort((a, b) => b.data - a.data);
 }
@@ -332,8 +361,9 @@ async function carregar(){
   const mostrar = (fotos, eventos) => {
     const chave = JSON.stringify([fotos, eventos]);
     if (chave === atual) return;
-    atual = chave; miniaturas = fotos; todos = eventos;
-    desenharFiltros(); desenharLista();
+    atual = chave; miniaturas = fotos;
+    todos = eventos.filter(e => !ehProximo(e)); proximos = eventos.filter(ehProximo);
+    desenharDestaque(); desenharFiltros(); desenharLista(); desenharProximos();
   };
   const reserva = montar(EVENTOS_RESERVA);
   mostrar(MINIATURAS_RESERVA, reserva);
@@ -381,15 +411,39 @@ function album(e){
   ]), e);
 }
 
+/* o álbum mais recente, em tamanho grande acima da lista */
+function desenharDestaque(){
+  const e = todos[0];
+  $('ultimo').hidden = !e;
+  if (!e) return;
+  const a = album(e);
+  a.className = 'destaque';
+  a.replaceChildren(a.querySelector('.arte'), el('span', { class: 'info' }, [
+    el('span', { class: 'rotulo', text: 'Último evento' }), el('h2', { text: e.nome }),
+    el('span', { class: 'meta', text: [quando(e.data), e.cidade].filter(Boolean).join(' · ') }), el('span', { class: 'btn', text: 'Ver fotos' })
+  ]));
+  $('ultimo').replaceChildren(a);
+}
+
 function desenharLista(){
   const t = normalizar(termo);
-  const achados = todos.filter(e => (filtroTipo === 'Todos' || e.tipo === filtroTipo) && normalizar(e.nome + ' ' + e.cidade + ' ' + e.tipo).includes(t));
+  /* sem busca nem filtro, o evento em destaque não se repete na lista */
+  const base = !t && filtroTipo === 'Todos' && todos.length > 1 ? todos.slice(1) : todos;
+  const achados = base.filter(e => (filtroTipo === 'Todos' || e.tipo === filtroTipo) && normalizar(e.nome + ' ' + e.cidade + ' ' + e.tipo).includes(t));
   $('lista').replaceChildren(...(achados.length ? achados.slice(0, limite).map(album)
     : [el('p', { class: 'vazio', text: 'Nenhum evento encontrado. Tente outro nome ou escolha Todos.' })]));
   $('mais').hidden = achados.length <= limite;
 }
 
-/* ---------- agenda ---------- */
+/* ---------- próximos eventos ---------- */
+/* mesmo dia e alguma palavra marcante em comum: é o mesmo evento nas duas abas */
+function mesmoEvento(a, b){
+  if (+a.data !== +b.data) return false;
+  const palavras = s => slug(s).split('-').filter(p => p.length > 3 && !['corrida', 'caminhada', 'edicao', 'etapa', 'treino', 'treinao', 'pedal'].includes(p));
+  const pb = palavras(b.nome);
+  return slug(a.nome) === slug(b.nome) || palavras(a.nome).some(p => pb.includes(p));
+}
+
 async function carregarAgenda(){
   let linhas = [];
   try {
@@ -397,18 +451,26 @@ async function carregarAgenda(){
     /* se a aba não existir, o Google devolve a primeira aba */
     if (normalizar((linhas.shift() || [])[1]) !== 'horario') linhas = [];
   } catch (e) { linhas = []; }
-  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
-  const lista = linhas.map(l => ({ data: paraData(l[0]), hora: (l[1] || '').trim(), nome: (l[2] || '').trim(), cidade: (l[3] || '').trim(), link: (l[5] || '').trim() }))
-    .filter(e => e.nome && e.data && e.data >= hoje).sort((a, b) => a.data - b.data);
-  if (!lista.length) return;   /* sem datas futuras, a seção não aparece */
-  $('agenda').hidden = $('menu-agenda').hidden = false;
+  agenda = linhas.map(l => ({ data: paraData(l[0]), hora: (l[1] || '').trim(), nome: (l[2] || '').trim(), cidade: (l[3] || '').trim(), link: (l[5] || '').trim() }))
+    .filter(e => e.nome && e.data && e.data >= hoje());
+  desenharProximos();
+}
+
+function desenharProximos(){
+  /* junta as duas abas; o que já virou álbum ou se repete fica fora */
+  const lista = proximos.map(e => {
+    const a = agenda.find(x => mesmoEvento(x, e)) || {};
+    return { data: e.data, nome: e.nome, hora: a.hora, cidade: e.cidade || a.cidade, link: e.link || a.link };
+  }).concat(agenda.filter(a => !proximos.concat(todos).some(e => mesmoEvento(a, e)))).sort((a, b) => a.data - b.data);
+  $('agenda').hidden = $('menu-agenda').hidden = !lista.length;   /* sem datas futuras, a seção não aparece */
   $('datas').replaceChildren(...lista.map(e => {
     let nome = el('span', { class: 'nome', text: e.nome });
-    if (/^https?:\/\//i.test(e.link)){
+    if (/^https?:\/\//i.test(e.link || '')){
       nome = el('a', { class: 'nome', href: e.link, target: '_blank', rel: 'noopener', text: e.nome });
       nome.addEventListener('click', () => rastrear('agenda_click', { evento: e.nome, cidade: e.cidade, link_url: e.link }));
     }
-    return el('div', {}, [el('strong', { text: quando(e.data) }), nome, el('span', { class: 'meta', text: [e.cidade, e.hora ? 'largada ' + e.hora : ''].filter(Boolean).join(' · ') })]);
+    const dia = +e.data === +hoje() ? 'Hoje' : quando(e.data, e.data.getFullYear() !== hoje().getFullYear());
+    return el('div', {}, [el('strong', { text: dia }), nome, el('span', { class: 'meta', text: [e.cidade, e.hora ? 'largada ' + e.hora : ''].filter(Boolean).join(' · ') })]);
   }));
 }
 

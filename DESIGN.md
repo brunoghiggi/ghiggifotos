@@ -1,20 +1,21 @@
 # ghiggifotos · Design do site
 
-Fundo branco, pouca cor, foto e capas em destaque.
+Fundo preto, pouca cor, foto e capas em destaque.
 
 ## Cores
-- Branco: fundo. Tinta `#16191C`: textos, filtro ativo e rodapé.
-- Azul `#2F8CFF`: só no símbolo, no botão principal e na etiqueta "Novo". O texto sobre ele é Tinta.
-- Cinza `#5B636A`: texto de apoio. `#F4F5F6`: botões secundários.
+- Preto `#000000`: fundo. Branco: textos e filtro ativo.
+- Azul `#2F8CFF`: símbolo, botão principal e etiqueta "Novo", com texto `#16191C`. O rótulo "Último evento" usa `#6FB0FF`.
+- Cinza `#A9B0B6`: texto de apoio. `#17191C`: cartões, busca e botões secundários. `#0E1012`: rodapé.
 
 ## Letra
-Archivo, largura normal, sem caixa alta. Título do topo: até 52px. Seções: até 30px. Nome do evento: 17px. Texto: 16px.
+Archivo, largura normal, sem caixa alta. Título do topo: até 52px. Destaque: até 40px. Seções: até 30px. Nome do evento: 17px. Texto: 16px.
 
 ## Formas
 - Um único corte diagonal, na foto do topo (`miniaturas/topo.jpg`; trocar o arquivo troca a foto).
 - Capas em 7:5, cantos de 12px, todas do mesmo tamanho, sem nada por cima.
 
 ## Regras
+- Último evento: o álbum mais recente, em tamanho grande acima da lista. Só se repete na lista com busca ou filtro.
 - Lista: 12 álbuns e o botão "Ver mais álbuns". 4 colunas no computador, 2 no tablet e no celular.
 - Abaixo da capa: nome, data e cidade.
-- Agenda só aparece quando há datas futuras na planilha.
+- Data futura (ou hoje, ainda sem link) vai para "Próximos eventos", que some quando está vazio. Data inexistente não é exibida.
