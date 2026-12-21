@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ghiggi Fotos · Ache suas fotos</title>
+<meta name="description" content="Todos os eventos fotografados por Bruno Ghiggi. Escolha o evento e veja o álbum completo.">
+<meta name="theme-color" content="#16191C">
+<meta property="og:title" content="Ghiggi Fotos">
+<meta property="og:description" content="Escolha o evento e ache suas fotos.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316191C'/%3E%3Ctext x='32' y='48' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='44' fill='%232F8CFF'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+:root{--asfalto:#16191C;--asfalto-2:#22272B;--azul:#2F8CFF;--neblina:#F7F5F0;--papel:#FFF;--concreto:#A3A9AE;--texto-2:#4F565C;--linha:#E2DED5}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--neblina);color:var(--asfalto);font-family:'Archivo',system-ui,sans-serif;font-size:17px;line-height:1.4;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.wrap{max-width:680px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+
+.topo{background:var(--asfalto);color:var(--neblina);padding:max(24px,env(safe-area-inset-top,0px)) 0 28px}
+.marca{margin:0;font-weight:900;font-stretch:125%;font-size:clamp(32px,10vw,52px);line-height:1}
+.marca span{color:var(--azul)}
+.sub{margin:10px 0 20px;color:var(--concreto)}
+.busca{width:100%;height:52px;padding:0 18px;border:0;border-radius:8px;background:var(--papel);color:var(--asfalto);font:inherit}
+.busca::placeholder{color:var(--texto-2)}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}
+.chip{min-height:44px;padding:0 18px;border:1px solid var(--asfalto);border-radius:999px;background:transparent;color:var(--asfalto);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--asfalto);color:var(--neblina)}
+
+.lista{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.evento{display:grid;grid-template-columns:138px minmax(0,1fr) 12px;gap:14px;align-items:center;padding-right:14px;background:var(--papel);border:1px solid var(--linha);border-radius:12px;overflow:hidden}
+.evento:hover{border-color:var(--asfalto)}
+.foto{align-self:stretch;min-height:96px;background:var(--asfalto);position:relative;overflow:hidden}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto-letra{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-stretch:125%;font-size:44px;color:var(--azul)}
+.info{padding:12px 0;min-width:0}
+.meta{display:block;font-size:14px;color:var(--texto-2)}
+.nome{display:block;font-weight:800;line-height:1.2;margin-top:3px;overflow-wrap:break-word}
+.ver{display:none}
+/* o mais recente ganha a foto grande, se tiver logo ou foto */
+.evento.grande{display:block;padding:0}
+.grande .foto{aspect-ratio:3/2}
+.grande .info{padding:18px 20px 20px}
+.grande .nome{font-weight:900;font-stretch:125%;font-size:24px}
+.grande .seta{display:none}
+.grande .ver{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:16px;border-radius:8px;background:var(--azul);font-weight:800}
+.grande:hover .ver{background:#5AA4FF}
+.aviso{margin:20px 0 0;color:var(--texto-2)}
+
+.agenda{margin-top:44px}
+.agenda h2{margin:0;font-weight:900;font-stretch:125%;font-size:26px;line-height:1.1}
+.agenda ol{list-style:none;margin:14px 0 0;padding:0}
+.agenda li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--linha)}
+.agenda b{font-weight:900}
+
+.contato{margin-top:44px;background:var(--asfalto);color:var(--neblina);padding:32px 0 max(32px,env(safe-area-inset-bottom,0px))}
+.contato p{margin:0 0 16px}
+.zap{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--neblina);font-weight:800}
+.zap:hover{background:var(--neblina);color:var(--asfalto)}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <h1 class="marca">GHIGGI <span>FOTOS</span></h1>
+    <p class="sub">Escolha o evento e ache suas fotos.</p>
+    <label class="sr-only" for="busca">Buscar evento</label>
+    <input class="busca" id="busca" type="search" placeholder="Qual evento você participou?" autocomplete="off">
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo" hidden></div>
+  <p class="aviso" id="aviso" role="status">Carregando eventos…</p>
+  <ul class="lista" id="lista"></ul>
+  <section class="agenda" id="agenda" hidden>
+    <h2>Próximos eventos</h2>
+    <ol id="agenda-lista"></ol>
+  </section>
+</main>
+
+<footer class="contato">
+  <div class="wrap">
+    <p>Não achou sua foto ou quer um orçamento?</p>
+    <a class="zap" id="zap" target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </div>
+</footer>
+
+<script>
+/* ===================== CONFIGURAÇÃO =====================
+   Planilha "Eventos" do Google Drive (a mesma do Rastro Imagens).
+   Precisa estar como "Qualquer pessoa com o link: Leitor".
+   1ª aba:       Data | Evento | Tipo | Plataforma | Link | Imagem (opcional)
+   Aba "Agenda": Data | Horário | Evento | Cidade | Tipo
+   Imagem: link do logo ou de uma foto do Google Drive compartilhada por link,
+   link direto de imagem ou nome de um arquivo da pasta miniaturas.
+   ======================================================== */
+const PLANILHA_ID = '13V3y2jFuOJ7a8gLuarPBlkxWpxyySS8ZFTTn6GiunuQ';
+const WHATSAPP = '5554991545485';
+
+/* Usado só se a planilha não abrir */
+const RESERVA = [
+  ['08/11/2026','10 Milhas Borbulhantes','Corrida','','https://ghiggi.focoradical.com.br/evento/20261108-10-milhas-borbulhantes-garibaldi-2138?loja=brgh'],
+  ['20/10/2026','Treinão Outubro Rosa','Treino','','https://www.fotto.com.br/treinao-solidario-outubro-rosa-bento-goncalves/e/463817'],
+  ['11/10/2026','1° Desafio Entre Trilhos e Fé','Corrida','','https://ghiggi.focoradical.com.br/evento/20261011-1o-desafio-entre-trilhos-e-fe-guapore-19127?loja=brgh'],
+  ['03/10/2026','Wine Run Vale dos Vinhedos','Corrida','','https://ghiggi.focoradical.com.br/evento/20261003-wine-run-vale-dos-vinhedos-bento-goncalves-9407?loja=brgh'],
+  ['26/09/2026','12ª Sparkling Night Run','Corrida','','https://ghiggi.focoradical.com.br/evento/20260926-sparkling-nigth-run-12a-edicao-bento-goncalves-15165?loja=brgh']
+];
+
+const BASE = 'https://docs.google.com/spreadsheets/d/' + PLANILHA_ID + '/gviz/tq?tqx=out:csv&headers=1';
+const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const $ = id => document.getElementById(id);
+let eventos = [], miniaturas = {}, tipo = 'Todos', termo = '';
+
+function lerCSV(t){
+  const linhas = []; let campo = '', linha = [], aspas = false;
+  for (let i = 0; i < t.length; i++){
+    const c = t[i];
+    if (aspas){
+      if (c === '"' && t[i+1] === '"'){ campo += '"'; i++; }
+      else if (c === '"') aspas = false;
+      else campo += c;
+    } else if (c === '"') aspas = true;
+    else if (c === ','){ linha.push(campo); campo = ''; }
+    else if (c === '\n'){ linha.push(campo); linhas.push(linha); linha = []; campo = ''; }
+    else if (c !== '\r') campo += c;
+  }
+  if (campo || linha.length){ linha.push(campo); linhas.push(linha); }
+  return linhas;
+}
+const normalizar = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const slug = s => normalizar(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const dois = n => String(n).padStart(2, '0');
+function paraData(t){
+  const m = String(t || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  return m ? new Date(+m[3], m[2] - 1, +m[1]) : null;
+}
+function el(tag, classe, texto){
+  const n = document.createElement(tag);
+  if (classe) n.className = classe;
+  if (texto) n.textContent = texto;
+  return n;
+}
+
+function urlImagem(v){
+  v = String(v || '').trim();
+  const drive = v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/);
+  if (drive) return 'https://lh3.googleusercontent.com/d/' + drive[1] + '=w1200';
+  if (/^https?:\/\//i.test(v)) return v;
+  return /^[\w.\-]+\.(jpe?g|png|webp)$/i.test(v) ? 'miniaturas/' + v : '';
+}
+function imagemDe(e){
+  if (e.imagem) return e.imagem;
+  const d = e.data;
+  const chave = d ? d.getFullYear() + '-' + dois(d.getMonth() + 1) + '-' + dois(d.getDate()) + '-' + slug(e.nome) : '';
+  return miniaturas[chave] ? 'miniaturas/' + miniaturas[chave] : '';
+}
+
+function montar(linhas){
+  return linhas.map(l => ({
+    data: paraData(l[0]), nome: (l[1] || '').trim(), tipo: (l[2] || '').trim() || 'Evento',
+    link: (l[4] || '').trim(), imagem: urlImagem(l[5])
+  })).filter(e => e.nome && /^https?:\/\//i.test(e.link))
+    .sort((a, b) => (b.data || 0) - (a.data || 0));
+}
+
+function cartao(e, grande){
+  const src = imagemDe(e);
+  grande = grande && !!src;   /* sem foto, vira um cartão comum */
+  const a = el('a', 'evento' + (grande ? ' grande' : ''));
+  a.href = e.link; a.target = '_blank'; a.rel = 'noopener';
+  const foto = el('div', 'foto');
+  const letra = el('span', 'foto-letra', 'G');
+  letra.setAttribute('aria-hidden', 'true');
+  foto.append(letra);
+  if (src){
+    const img = el('img');
+    img.alt = ''; img.loading = grande ? 'eager' : 'lazy'; img.referrerPolicy = 'no-referrer';
+    img.onerror = () => { img.remove(); a.classList.remove('grande'); };
+    img.src = src;
+    foto.append(img);
+  }
+  const d = e.data, info = el('div', 'info');
+  info.append(
+    el('span', 'meta', (d ? d.getDate() + ' ' + MESES[d.getMonth()] + ' ' + d.getFullYear() + ' · ' : '') + e.tipo),
+    el('span', 'nome', e.nome),
+    el('span', 'ver', 'Ver fotos'));
+  const seta = el('span', 'seta', '›');
+  seta.setAttribute('aria-hidden', 'true');
+  a.append(foto, info, seta);
+  return a;
+}
+
+function desenhar(){
+  const tipos = ['Todos', ...new Set(eventos.map(e => e.tipo))];
+  $('chips').hidden = tipos.length < 3;
+  $('chips').replaceChildren(...tipos.map(t => {
+    const b = el('button', 'chip', t);
+    b.type = 'button'; b.setAttribute('aria-pressed', t === tipo);
+    b.onclick = () => { tipo = t; desenhar(); [...$('chips').children].find(c => c.textContent === t).focus(); };
+    return b;
+  }));
+  const vistos = eventos.filter(e => (tipo === 'Todos' || e.tipo === tipo) && normalizar(e.nome + ' ' + e.tipo).includes(termo));
+  $('lista').replaceChildren(...vistos.map((e, i) => {
+    const li = el('li');
+    li.append(cartao(e, i === 0 && tipo === 'Todos' && !termo));
+    return li;
+  }));
+  $('aviso').hidden = vistos.length > 0;
+  $('aviso').textContent = 'Nenhum evento encontrado. Tente outro nome ou chame no WhatsApp.';
+}
+
+async function baixar(url){
+  const r = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(10000) });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r;
+}
+async function carregarEventos(){
+  try {
+    eventos = montar(lerCSV(await (await baixar(BASE)).text()).slice(1));
+    if (!eventos.length) throw new Error('planilha sem eventos');
+  } catch (erro) {
+    console.warn('Planilha indisponível, usando a lista reserva:', erro.message);
+    eventos = montar(RESERVA);
+  }
+}
+async function carregarAgenda(){
+  try {
+    const linhas = lerCSV(await (await baixar(BASE + '&sheet=Agenda')).text());
+    /* se a aba não existir, o Google devolve a primeira: confere o cabeçalho */
+    if (normalizar(linhas[0][1]) !== 'horario') return;
+    const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    const lista = linhas.slice(1).map(l => ({ data: paraData(l[0]), hora: l[1], nome: l[2], cidade: l[3] }))
+      .filter(e => e.nome && e.data && e.data >= hoje).sort((a, b) => a.data - b.data);
+    $('agenda-lista').replaceChildren(...lista.map(e => {
+      const li = el('li'), txt = el('div');
+      txt.append(el('span', 'nome', e.nome), el('span', 'meta', [e.cidade, e.hora].filter(Boolean).join(' · ')));
+      li.append(el('b', '', e.data.getDate() + ' ' + MESES[e.data.getMonth()]), txt);
+      return li;
+    }));
+    $('agenda').hidden = !lista.length;
+  } catch (erro) { console.warn('Agenda indisponível:', erro.message); }
+}
+
+$('zap').href = 'https://wa.me/' + WHATSAPP;
+$('busca').addEventListener('input', ev => { termo = normalizar(ev.target.value); if (eventos.length) desenhar(); });
+carregarAgenda();
+Promise.all([
+  carregarEventos(),
+  baixar('miniaturas/lista.json').then(r => r.json()).then(j => { miniaturas = j; }).catch(() => {})
+]).then(desenhar);
+</script>
+</body>
+</html>
