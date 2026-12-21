@@ -1,270 +1,506 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ghiggi Fotos · Ache suas fotos</title>
-<meta name="description" content="Todos os eventos fotografados por Bruno Ghiggi. Escolha o evento e veja o álbum completo.">
-<meta name="theme-color" content="#16191C">
-<meta property="og:title" content="Ghiggi Fotos">
-<meta property="og:description" content="Escolha o evento e ache suas fotos.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ghiggifotos</title>
+<meta name="claude:search" content="Site de fotografia esportiva ghiggifotos. A pessoa abre as fotos em fatias diagonais, busca o evento em que participou e vai para o álbum. Fundo azul elétrico, letras pretas largas, lista de álbuns e agenda. Também: portfólio, galeria de corridas.">
+<meta name="description" content="Encontre suas fotos de corridas, treinos e pedais na Serra Gaúcha. Escolha o evento e veja o álbum completo.">
+<meta name="theme-color" content="#2F8CFF">
+<meta property="og:title" content="ghiggifotos">
+<meta property="og:description" content="Você em movimento. Ache suas fotos.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316191C'/%3E%3Ctext x='32' y='48' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='44' fill='%232F8CFF'%3EG%3C/text%3E%3C/svg%3E">
+<meta property="og:url" content="https://brunoghiggi.github.io/ghiggifotos/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316191C'/%3E%3Ctext x='18' y='48' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='44' fill='%232F8CFF' opacity='.45'%3EG%3C/text%3E%3Ctext x='26' y='48' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='44' fill='%232F8CFF'%3EG%3C/text%3E%3C/svg%3E">
+<script>
+/* GOOGLE ANALYTICS (GA4): preencha com o ID (G-XXXXXXXXXX) para ligar */
+const GA_ID = '';
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+if (GA_ID) {
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  document.head.appendChild(s);
+  gtag('js', new Date());
+  gtag('config', GA_ID);
+}
+function rastrear(nome, dados){
+  try { gtag('event', nome, Object.assign({ transport_type: 'beacon' }, dados || {})); } catch (e) {}
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
 <style>
-:root{--asfalto:#16191C;--asfalto-2:#22272B;--azul:#2F8CFF;--neblina:#F7F5F0;--papel:#FFF;--concreto:#A3A9AE;--texto-2:#4F565C;--linha:#E2DED5}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:var(--neblina);color:var(--asfalto);font-family:'Archivo',system-ui,sans-serif;font-size:17px;line-height:1.4;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
-.wrap{max-width:680px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+/* Layout "Fatias": fotos em cortes diagonais, todos na mesma inclinação. Ver DESIGN.md */
+:root{color-scheme:light;--asfalto:#16191C;--azul:#2F8CFF;--neblina:#F7F5F0;--concreto:#A3A9AE;--ang:-11deg;--lado:clamp(16px,3.4vw,48px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--neblina);color:var(--asfalto);font:400 17px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,.nome,.dia,.marca{font-weight:900;font-stretch:125%;text-transform:uppercase;line-height:1;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(32px,5.2vw,72px);text-wrap:balance}
+:focus-visible{outline:3px solid var(--asfalto);outline-offset:3px}
+.escuro :focus-visible{outline-color:var(--azul)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.btn{display:inline-flex;flex:none;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;background:var(--asfalto);color:var(--neblina);font:700 17px/1 Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:background .2s,color .2s;white-space:nowrap}
+.btn:hover{background:var(--neblina);color:var(--asfalto)}
+.btn.azul{background:var(--azul);color:var(--asfalto)}
+.btn.azul:hover{background:var(--neblina)}
 
-.topo{background:var(--asfalto);color:var(--neblina);padding:max(24px,env(safe-area-inset-top,0px)) 0 28px}
-.marca{margin:0;font-weight:900;font-stretch:125%;font-size:clamp(32px,10vw,52px);line-height:1}
-.marca span{color:var(--azul)}
-.sub{margin:10px 0 20px;color:var(--concreto)}
-.busca{width:100%;height:52px;padding:0 18px;border:0;border-radius:8px;background:var(--papel);color:var(--asfalto);font:inherit}
-.busca::placeholder{color:var(--texto-2)}
+/* capa */
+.capa{background:var(--azul);min-height:min(100svh,62vw);display:flex;flex-direction:column;overflow:hidden}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--lado)}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:17px}
+.menu{display:flex;gap:clamp(14px,2.4vw,32px)}
+.menu a{font-weight:700;font-size:16px;text-decoration:none;padding:10px 0}
+.menu a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:3px}
+h1{font-size:clamp(36px,6.4vw,128px);line-height:.9;letter-spacing:-.035em;padding:6px var(--lado) clamp(16px,2vw,28px);white-space:nowrap}
+.fatias{overflow:hidden;flex:1 0 auto;height:32vw;max-height:37vw;display:flex;gap:clamp(5px,.8vw,12px);margin-inline:-78px}
+.fatia{flex:1 1 0;position:relative;overflow:hidden;border:0;padding:0;background:var(--asfalto);cursor:pointer;transform:skewX(var(--ang));transition:flex-grow .65s cubic-bezier(.2,.8,.2,1);animation:entra .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*90ms)}
+.fatia[aria-pressed=true]{flex-grow:5.5}
+.fatia img{position:absolute;top:0;max-width:none;height:100%;transition:filter .4s}
+.fatia .fundo{left:-80px;width:calc(100% + 160px);object-fit:cover;filter:blur(22px);transform:skewX(calc(var(--ang)*-1)) scale(1.12)}
+.fatia .arte{left:50%;width:auto;transform:translateX(-50%) skewX(calc(var(--ang)*-1))}
+.fatia[aria-pressed=false] .arte{filter:brightness(.72)}
+.fatia[aria-pressed=false]:hover .arte{filter:none}
+.fatia:focus-visible{outline:4px solid var(--neblina);outline-offset:-8px}
+@keyframes entra{from{transform:translateY(105%) skewX(var(--ang))}}
+.pe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,5vw,80px);align-items:center;padding:clamp(16px,2vw,28px) var(--lado) clamp(20px,2.4vw,34px)}
+.aberta{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.aberta .nome{font-size:clamp(19px,1.9vw,28px);display:block;line-height:1.08}
+.aberta p{margin:4px 0 0;font-weight:500}
+.busca{display:flex;background:var(--neblina);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.busca:focus-within{box-shadow:inset 0 0 0 3px var(--asfalto)}
+.busca input{flex:1;border:0;background:none;color:var(--asfalto);font:500 17px Archivo,Arial,sans-serif;padding:0 12px 0 28px;min-height:58px;outline:0}
+.busca input::placeholder{color:#555C62;opacity:1}
+.busca .btn{min-height:58px;clip-path:polygon(12px 0,100% 0,100% 100%,0 100%)}
 
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}
-.chip{min-height:44px;padding:0 18px;border:1px solid var(--asfalto);border-radius:999px;background:transparent;color:var(--asfalto);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--asfalto);color:var(--neblina)}
+/* álbuns */
+.albuns{padding:clamp(48px,7vw,104px) 0}
+.cab{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;padding:0 var(--lado) clamp(20px,3vw,40px)}
+.filtros{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 20px;border:0;background:#E4E1D9;color:var(--asfalto);font:700 16px Archivo,Arial,sans-serif;cursor:pointer;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+.chip:hover{background:#D3CFC5}
+.chip[aria-pressed=true]{background:var(--asfalto);color:var(--neblina)}
+.linha{display:grid;grid-template-columns:clamp(96px,11vw,170px) minmax(0,1fr) auto 28px;gap:clamp(12px,2.4vw,36px);align-items:center;padding:14px var(--lado);border-top:2px solid var(--asfalto);text-decoration:none;min-height:112px;transition:background .25s}
+.linha:last-child{border-bottom:2px solid var(--asfalto)}
+.dia{font-size:clamp(34px,4.6vw,66px);display:flex;align-items:baseline;gap:8px}
+.dia small{font-size:16px;letter-spacing:0;font-stretch:100%}
+.linha .nome{font-size:clamp(18px,2.35vw,36px);display:block;line-height:1.05;text-wrap:balance}
+.meta{display:block;margin-top:6px;font-weight:500}
+.meta b{background:var(--azul);padding:2px 9px;margin-right:8px;font-weight:800}
+.corte{position:relative;display:block;width:clamp(150px,15vw,200px);aspect-ratio:8/5;overflow:hidden;transform:skewX(var(--ang));transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.corte img{position:absolute;left:-20px;top:0;width:calc(100% + 40px);height:100%;object-fit:cover;object-position:50% 50%;transform:skewX(calc(var(--ang)*-1))}
+.corte i{position:absolute;right:0;height:16px;background:var(--azul);transition:width .45s cubic-bezier(.2,.8,.2,1),background .25s}
+.corte i:nth-child(1){top:12px;width:50%;opacity:.45}.corte i:nth-child(2){top:34px;width:88%}.corte i:nth-child(3){top:56px;width:66%;opacity:.7}
+.seta{width:28px;transition:transform .3s}
+@media(hover:hover){
+  .linha:hover{background:var(--azul)}
+  .linha:hover .corte i{width:100%;background:var(--asfalto)}
+  .linha:hover .meta b{background:var(--asfalto);color:var(--neblina)}
+  .linha:hover .seta{transform:translateX(8px)}
+}
+.vazio{padding:40px var(--lado);font-size:20px;border-block:2px solid var(--asfalto);margin:0}
 
-.lista{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
-.evento{display:grid;grid-template-columns:138px minmax(0,1fr) 12px;gap:14px;align-items:center;padding-right:14px;background:var(--papel);border:1px solid var(--linha);border-radius:12px;overflow:hidden}
-.evento:hover{border-color:var(--asfalto)}
-.foto{align-self:stretch;min-height:96px;background:var(--asfalto);position:relative;overflow:hidden}
-.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.foto-letra{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-stretch:125%;font-size:44px;color:var(--azul)}
-.info{padding:12px 0;min-width:0}
-.meta{display:block;font-size:14px;color:var(--texto-2)}
-.nome{display:block;font-weight:800;line-height:1.2;margin-top:3px;overflow-wrap:break-word}
-.ver{display:none}
-/* o mais recente ganha a foto grande, se tiver logo ou foto */
-.evento.grande{display:block;padding:0}
-.grande .foto{aspect-ratio:3/2}
-.grande .info{padding:18px 20px 20px}
-.grande .nome{font-weight:900;font-stretch:125%;font-size:24px}
-.grande .seta{display:none}
-.grande .ver{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:16px;border-radius:8px;background:var(--azul);font-weight:800}
-.grande:hover .ver{background:#5AA4FF}
-.aviso{margin:20px 0 0;color:var(--texto-2)}
+/* agenda */
+.escuro{background:var(--asfalto);color:var(--neblina)}
+.agenda{padding:clamp(48px,7vw,104px) var(--lado)}
+.datas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:36px;margin-top:clamp(28px,4vw,56px)}
+.datas .dia{color:var(--azul)}
+.datas .nome{display:block;font-size:20px;line-height:1.1;margin:12px 0 6px}
+.sem{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-top:24px}
+.sem p{margin:0;font-size:20px;max-width:38ch}
 
-.agenda{margin-top:44px}
-.agenda h2{margin:0;font-weight:900;font-stretch:125%;font-size:26px;line-height:1.1}
-.agenda ol{list-style:none;margin:14px 0 0;padding:0}
-.agenda li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--linha)}
-.agenda b{font-weight:900}
+/* organizadores e rodapé */
+.org{background:var(--azul);padding:clamp(56px,8vw,120px) var(--lado);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px clamp(32px,6vw,96px);align-items:end;overflow:hidden}
+.org p{margin:0 0 24px;font-size:20px;font-weight:500;max-width:36ch}
+footer{padding:36px var(--lado);display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+footer p{margin:4px 0 0;color:var(--concreto);font-size:16px}
+footer nav{display:flex;gap:28px}
+footer nav a{padding:10px 0;font-weight:700}
 
-.seguir{margin-top:44px;background:var(--asfalto);color:var(--neblina);padding:36px 0 max(36px,env(safe-area-inset-bottom,0px))}
-.seguir h2{margin:0;font-weight:900;font-stretch:125%;font-size:clamp(26px,7.5vw,34px);line-height:1.1;text-wrap:balance}
-.seguir p{margin:12px 0 20px;color:var(--concreto)}
-.insta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:8px;background:var(--azul);color:var(--asfalto);font-weight:800}
-.insta:hover{background:#5AA4FF}
-.insta-topo{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;font-weight:700}
-.insta-topo:hover{color:var(--azul)}
+@media(max-width:900px){.pe,.org{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+  .menu a:not(.fixo){display:none}
+  .marca{font-size:15px}
+  h1{font-size:10.6vw;white-space:normal}
+  .fatias{margin-inline:-40px;flex:none;height:56vw;max-height:none}
+  .fatia[aria-pressed=true]{flex-grow:11}
+  .aberta .btn{padding:0 22px}
+  .busca .btn{padding:0 20px 0 26px}
+  .busca input{padding-left:22px}
+  .linha{grid-template-columns:58px minmax(0,1fr) 84px;gap:11px;min-height:96px}
+  .linha .dia{display:block;font-size:32px}.linha .dia small{display:block;margin-top:4px}
+  .linha .nome{font-stretch:100%;letter-spacing:-.01em;font-size:17px}
+  .meta{font-size:15px}
+  .corte{width:84px}.corte i{height:13px}
+  .seta{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header class="topo">
-  <div class="wrap">
-    <h1 class="marca">GHIGGI <span>FOTOS</span></h1>
-    <p class="sub">Escolha o evento e ache suas fotos.</p>
-    <label class="sr-only" for="busca">Buscar evento</label>
-    <input class="busca" id="busca" type="search" placeholder="Qual evento você participou?" autocomplete="off">
-    <a class="insta-topo" data-insta target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg><span>Siga</span></a>
+<div class="capa" id="inicio">
+  <header class="topo">
+    <a class="marca" href="#inicio" aria-label="ghiggifotos, início">
+      <svg width="46" height="34" viewBox="0 0 160 120" aria-hidden="true" fill="#16191C" font-family="Archivo, Arial Black, sans-serif" font-weight="900" font-size="120" style="font-stretch:125%"><text x="4" y="104" opacity=".22">G</text><text x="26" y="104" opacity=".5">G</text><text x="50" y="104">G</text></svg>
+      ghiggifotos
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#albuns">Álbuns</a><a href="#agenda">Agenda</a><a href="#organizadores">Organizadores</a>
+      <a class="fixo" href="https://www.instagram.com/ghiggifotos/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </header>
+  <h1>Você em movimento.</h1>
+  <div class="fatias" id="fatias" role="group" aria-label="Fotos dos eventos"></div>
+  <div class="pe">
+    <div class="aberta" id="aberta" aria-live="polite"></div>
+    <form class="busca" id="form-busca" role="search">
+      <label class="sr" for="busca">Buscar evento</label>
+      <input id="busca" type="search" placeholder="Evento ou cidade" autocomplete="off">
+      <button class="btn" type="submit">Buscar</button>
+    </form>
   </div>
-</header>
+</div>
 
-<main class="wrap">
-  <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo" hidden></div>
-  <p class="aviso" id="aviso" role="status">Carregando eventos…</p>
-  <ul class="lista" id="lista"></ul>
-  <section class="agenda" id="agenda" hidden>
-    <h2>Próximos eventos</h2>
-    <ol id="agenda-lista"></ol>
+<main>
+  <section class="albuns" id="albuns" aria-labelledby="t-albuns">
+    <div class="cab"><h2 id="t-albuns">Ache sua foto</h2><div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo"></div></div>
+    <div id="lista"></div>
+  </section>
+
+  <section class="agenda escuro" id="agenda" aria-labelledby="t-agenda">
+    <h2 id="t-agenda">Onde vou estar</h2>
+    <div id="datas"></div>
+  </section>
+
+  <section class="org" id="organizadores" aria-labelledby="t-org">
+    <h2 id="t-org">Organiza um evento?</h2>
+    <div><p>Leve a ghiggifotos para a sua prova: fotos dos atletas, com o álbum pronto para venda.</p>
+    <a class="btn" href="https://wa.me/5554991545485" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
   </section>
 </main>
 
-<footer class="seguir">
-  <div class="wrap">
-    <h2>Não perca as fotos do próximo evento</h2>
-    <p>Siga no Instagram e acompanhe as atualizações: álbuns novos e os próximos eventos.</p>
-    <a class="insta" data-insta target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg><span>Seguir</span></a>
-  </div>
+<footer class="escuro">
+  <div><span class="marca">ghiggifotos</span><p>by Bruno Ghiggi</p></div>
+  <nav aria-label="Contato"><a href="https://www.instagram.com/ghiggifotos/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/5554991545485" target="_blank" rel="noopener">WhatsApp</a></nav>
 </footer>
 
 <script>
-/* ===================== CONFIGURAÇÃO =====================
-   Planilha "Eventos" do Google Drive (a mesma do Rastro Imagens).
-   Precisa estar como "Qualquer pessoa com o link: Leitor".
-   1ª aba:       Data | Evento | Tipo | Plataforma | Link | Imagem (opcional)
-   Aba "Agenda": Data | Horário | Evento | Cidade | Tipo
-   Imagem: link do logo ou de uma foto do Google Drive compartilhada por link,
-   link direto de imagem ou nome de um arquivo da pasta miniaturas.
-   ======================================================== */
-const PLANILHA_ID = '13V3y2jFuOJ7a8gLuarPBlkxWpxyySS8ZFTTn6GiunuQ';
-const INSTAGRAM = 'ghiggifotos';   /* só o nome do perfil, sem @ */
+/* ============================================================
+   CONFIGURAÇÃO
+   Eventos: primeira aba da planilha (Data, Evento, Tipo, Plataforma, Link, Imagem e, se quiser, Cidade).
+   Agenda: aba "Agenda" (Data, Horário, Evento, Cidade, Tipo, Link); só mostra de hoje em diante.
+   Fotos: pasta "miniaturas", listadas em miniaturas/lista.json como
+     { "AAAA-MM-DD-nome-do-evento": "arquivo.jpg" }
+   A coluna Imagem da planilha, se preenchida, tem prioridade.
+   CAPA: as fatias são os 5 eventos mais recentes que têm foto.
+   ============================================================ */
+const PLANILHA = 'https://docs.google.com/spreadsheets/d/13V3y2jFuOJ7a8gLuarPBlkxWpxyySS8ZFTTn6GiunuQ/gviz/tq?tqx=out:csv&headers=1';
+const MAX_FATIAS = 5;
+const DIAS_NOVO = 10;
 
-/* Usado só se a planilha não abrir */
-const RESERVA = [
-  ['08/11/2026','10 Milhas Borbulhantes','Corrida','','https://ghiggi.focoradical.com.br/evento/20261108-10-milhas-borbulhantes-garibaldi-2138?loja=brgh'],
-  ['20/10/2026','Treinão Outubro Rosa','Treino','','https://www.fotto.com.br/treinao-solidario-outubro-rosa-bento-goncalves/e/463817'],
-  ['11/10/2026','1° Desafio Entre Trilhos e Fé','Corrida','','https://ghiggi.focoradical.com.br/evento/20261011-1o-desafio-entre-trilhos-e-fe-guapore-19127?loja=brgh'],
-  ['03/10/2026','Wine Run Vale dos Vinhedos','Corrida','','https://ghiggi.focoradical.com.br/evento/20261003-wine-run-vale-dos-vinhedos-bento-goncalves-9407?loja=brgh'],
-  ['26/09/2026','12ª Sparkling Night Run','Corrida','','https://ghiggi.focoradical.com.br/evento/20260926-sparkling-nigth-run-12a-edicao-bento-goncalves-15165?loja=brgh']
-];
+/* Usados só se a planilha ou a lista de fotos não carregar */
+const EVENTOS_RESERVA = [
+  ["03/10/2026","Wine Run Vale dos Vinhedos","Corrida","Foco Radical","https://ghiggi.focoradical.com.br/evento/20261003-wine-run-vale-dos-vinhedos-bento-goncalves-9407?loja=brgh"],
+  ["26/09/2026","12ª Sparkling Night Run","Corrida","Foco Radical","https://ghiggi.focoradical.com.br/evento/20260926-sparkling-nigth-run-12a-edicao-bento-goncalves-15165?loja=brgh"],
+  ["11/10/2026","1° Desafio Entre Trilhos e Fé","Corrida","Foco Radical","https://ghiggi.focoradical.com.br/evento/20261011-1o-desafio-entre-trilhos-e-fe-guapore-19127?loja=brgh"],
+  ["20/10/2026","Treinão Outubro Rosa","Treino","Fotto","https://www.fotto.com.br/treinao-solidario-outubro-rosa-bento-goncalves/e/463817?page=3"],
+  ["08/11/2026","10 Milhas Borbulhantes","Corrida","Foco Radical","https://ghiggi.focoradical.com.br/evento/20261108-10-milhas-borbulhantes-garibaldi-2138?loja=brgh"],
+  ["15/11/2026","New Shape Run 3ª Edição","Corrida","Fotto","https://www.fotto.com.br/iii-new-shape-run/e/465348"],
+  ["22/11/2026","Patas Run","Corrida","Fotto","https://www.fotto.com.br/patas-run-1-edicao/e/443469"],
+  ["28/11/2026","Corrida e Caminhada Sest Senat Bento Gonçalves","Corrida","Fotto","https://www.fotto.com.br/corrida-e-caminhada-sest-senat-bento-goncalves/e/465389"],
+  ["29/11/2026","1ª Rústica Germânica de Feliz","Corrida","Fotto","https://www.fotto.com.br/1-rustica-germanica-feliz/e/468481"],
+  ["6/12/2026","2ª Corrida e Caminhada de Natal de Montenegro","Corrida","Fotto","https://www.fotto.com.br/2-corrida-e-caminhada-de-natal-de-montenegro/e/500862"],
+  ["12/12/2026","Corrida Noturna Unimed Serra Gaúcha","Corrida","Fotto","https://www.fotto.com.br/corrida-noturna-unimed-serra-gaucha/e/465712"],
+  ["13/12/2026","3º Pedal Entre Trilhos e Túneis","Bike","Fotto","https://www.fotto.com.br/3-pedal-entre-trilhos-e-tuneis/e/465775"],
+  ["19/12/2026","2ª Copa Nova Prata de Esportes de Contato","Artes Marciais","Banlek","https://banlek.com/album/2d52b2"],];
+const MINIATURAS_RESERVA =
+{
+  "2026-11-08-10-milhas-borbulhantes": "10-milhas-borbulhantes.jpg",
+  "2026-10-03-wine-run-vale-dos-vinhedos": "wine-run-vale-dos-vinhedos.jpg",
+  "2026-09-26-12-sparkling-night-run": "sparkling-night-run.jpg",
+  "2026-12-12-corrida-noturna-unimed-serra-gaucha": "corrida-noturna-unimed.jpg",
+  "2026-12-13-3-pedal-entre-trilhos-e-tuneis": "pedal-entre-trilhos-e-tuneis.jpg",
+  "2026-12-06-2-corrida-e-caminhada-de-natal-de-montenegro": "corrida-de-natal-montenegro-2.jpg",
+  "2026-11-29-1-rustica-germanica-de-feliz": "rustica-germanica-feliz.jpg",
+  "2026-11-15-new-shape-run-3-edicao": "new-shape-run.jpg",
+  "2026-11-22-patas-run": "patas-run.jpg",
+  "2026-11-28-corrida-e-caminhada-sest-senat-bento-goncalves": "sest-senat-bento.jpg",
+  "2026-12-19-2-copa-nova-prata-de-esportes-de-contato": "copa-nova-prata.jpg",
+  "2026-10-20-treinao-outubro-rosa": "treinao-outubro-rosa-capa.jpg",
+  "2026-10-11-1-desafio-entre-trilhos-e-fe": "desafio-entre-trilhos-e-fe.jpg"
+};
 
-const BASE = 'https://docs.google.com/spreadsheets/d/' + PLANILHA_ID + '/gviz/tq?tqx=out:csv&headers=1';
+/* Cidade de cada evento, tirada da página do álbum. Se a primeira aba da planilha
+   tiver uma coluna "Cidade", o valor de lá tem prioridade. */
+const CIDADES = {
+  '2026-12-19-2-copa-nova-prata-de-esportes-de-contato': 'Nova Prata',
+  '2026-12-13-3-pedal-entre-trilhos-e-tuneis': 'Dois Lajeados',
+  '2026-12-12-corrida-noturna-unimed-serra-gaucha': 'Caxias do Sul',
+  '2026-12-06-2-corrida-e-caminhada-de-natal-de-montenegro': 'Montenegro',
+  '2026-11-29-1-rustica-germanica-de-feliz': 'Feliz',
+  '2026-11-28-corrida-e-caminhada-sest-senat-bento-goncalves': 'Bento Gonçalves',
+  '2026-11-22-patas-run': 'Bento Gonçalves',
+  '2026-11-15-new-shape-run-3-edicao': 'Bento Gonçalves',
+  '2026-11-08-10-milhas-borbulhantes': 'Garibaldi',
+  '2026-10-20-treinao-outubro-rosa': 'Bento Gonçalves',
+  '2026-10-11-1-desafio-entre-trilhos-e-fe': 'Guaporé',
+  '2026-10-03-wine-run-vale-dos-vinhedos': 'Bento Gonçalves',
+  '2026-09-26-12-sparkling-night-run': 'Bento Gonçalves'
+};
+
 const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const PLURAL = { Corrida: 'Corridas', Treino: 'Treinos', Passeio: 'Passeios' };
 const $ = id => document.getElementById(id);
-let eventos = [], miniaturas = {}, tipo = 'Todos', termo = '';
+let todos = [], miniaturas = {}, filtroTipo = 'Todos', termo = '';
 
-function lerCSV(t){
-  const linhas = []; let campo = '', linha = [], aspas = false;
-  for (let i = 0; i < t.length; i++){
-    const c = t[i];
+/* ---------- utilitários ---------- */
+function lerCSV(texto){
+  const linhas = []; let campo = ''; let linha = []; let aspas = false;
+  for (let i = 0; i < texto.length; i++){
+    const c = texto[i];
     if (aspas){
-      if (c === '"' && t[i+1] === '"'){ campo += '"'; i++; }
-      else if (c === '"') aspas = false;
+      if (c === '"' && texto[i+1] === '"'){ campo += '"'; i++; }
+      else if (c === '"'){ aspas = false; }
       else campo += c;
-    } else if (c === '"') aspas = true;
+    } else if (c === '"'){ aspas = true; }
     else if (c === ','){ linha.push(campo); campo = ''; }
-    else if (c === '\n'){ linha.push(campo); linhas.push(linha); linha = []; campo = ''; }
-    else if (c !== '\r') campo += c;
+    else if (c === '\n' || c === '\r'){
+      if (c === '\r' && texto[i+1] === '\n') i++;
+      linha.push(campo); linhas.push(linha); linha = []; campo = '';
+    } else campo += c;
   }
-  if (campo || linha.length){ linha.push(campo); linhas.push(linha); }
+  if (campo !== '' || linha.length){ linha.push(campo); linhas.push(linha); }
   return linhas;
 }
-const normalizar = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-const slug = s => normalizar(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-const dois = n => String(n).padStart(2, '0');
-function paraData(t){
-  const m = String(t || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-  return m ? new Date(+m[3], m[2] - 1, +m[1]) : null;
+
+function paraData(txt){
+  const m = String(txt || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!m) return null;
+  return new Date(+m[3], +m[2] - 1, +m[1]);
 }
-function el(tag, classe, texto){
+
+function normalizar(s){
+  return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+}
+
+function slug(s){
+  return normalizar(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+function chaveEvento(e){
+  const d = e.data;
+  const iso = d ? d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') : '';
+  return (iso ? iso + '-' : '') + slug(e.nome);
+}
+
+/* Converte o valor da coluna Imagem numa URL que o navegador consegue exibir */
+function urlImagem(v){
+  v = String(v || '').trim();
+  if (!v) return '';
+  const drive = v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/);
+  if (drive) return 'https://lh3.googleusercontent.com/d/' + drive[1] + '=w1600';
+  if (/^https?:\/\//i.test(v)) return v;
+  if (/^[\w.\-\/]+\.(jpe?g|png|webp)$/i.test(v)) return 'miniaturas/' + v.replace(/^\/?(miniaturas\/)?/, '');
+  return '';
+}
+
+function imagemDe(e){
+  if (!e) return '';
+  if (e.imagemPlanilha) return e.imagemPlanilha;
+  const arq = miniaturas[chaveEvento(e)] || miniaturas[slug(e.nome)];
+  return arq ? 'miniaturas/' + arq : '';
+}
+
+function el(tag, attrs, filhos){
   const n = document.createElement(tag);
-  if (classe) n.className = classe;
-  if (texto) n.textContent = texto;
+  for (const k in (attrs || {})){
+    if (k === 'text') n.textContent = attrs[k];
+    else n.setAttribute(k, attrs[k]);
+  }
+  (filhos || []).forEach(f => f && n.appendChild(typeof f === 'string' ? document.createTextNode(f) : f));
   return n;
 }
 
-function urlImagem(v){
-  v = String(v || '').trim();
-  const drive = v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/);
-  if (drive) return 'https://lh3.googleusercontent.com/d/' + drive[1] + '=w1200';
-  if (/^https?:\/\//i.test(v)) return v;
-  return /^[\w.\-]+\.(jpe?g|png|webp)$/i.test(v) ? 'miniaturas/' + v : '';
-}
-function imagemDe(e){
-  if (e.imagem) return e.imagem;
-  const d = e.data;
-  const chave = d ? d.getFullYear() + '-' + dois(d.getMonth() + 1) + '-' + dois(d.getDate()) + '-' + slug(e.nome) : '';
-  return miniaturas[chave] ? 'miniaturas/' + miniaturas[chave] : '';
+function foto(e){
+  const img = el('img', { src: imagemDe(e), alt: '', decoding: 'async' });
+  return img;
 }
 
-function montar(linhas){
-  return linhas.map(l => ({
-    data: paraData(l[0]), nome: (l[1] || '').trim(), tipo: (l[2] || '').trim() || 'Evento',
-    link: (l[4] || '').trim(), imagem: urlImagem(l[5])
-  })).filter(e => e.nome && /^https?:\/\//i.test(e.link))
-    .sort((a, b) => (b.data || 0) - (a.data || 0));
+function dia(d){
+  return el('span', { class: 'dia' }, [String(d.getDate()).padStart(2, '0'), el('small', { text: MESES[d.getMonth()] })]);
 }
 
-function cartao(e, grande){
-  const src = imagemDe(e);
-  grande = grande && !!src;   /* sem foto, vira um cartão comum */
-  const a = el('a', 'evento' + (grande ? ' grande' : ''));
+function ehNovo(e){
+  const dias = (new Date() - e.data) / 86400000;
+  return dias <= DIAS_NOVO && dias >= 0;
+}
+
+function linkAlbum(a, e){
   a.href = e.link; a.target = '_blank'; a.rel = 'noopener';
-  const foto = el('div', 'foto');
-  const letra = el('span', 'foto-letra', 'G');
-  letra.setAttribute('aria-hidden', 'true');
-  foto.append(letra);
-  if (src){
-    const img = el('img');
-    img.alt = ''; img.loading = grande ? 'eager' : 'lazy'; img.referrerPolicy = 'no-referrer';
-    img.onerror = () => { img.remove(); a.classList.remove('grande'); };
-    img.src = src;
-    foto.append(img);
-  }
-  const d = e.data, info = el('div', 'info');
-  info.append(
-    el('span', 'meta', (d ? d.getDate() + ' ' + MESES[d.getMonth()] + ' ' + d.getFullYear() + ' · ' : '') + e.tipo),
-    el('span', 'nome', e.nome),
-    el('span', 'ver', 'Ver fotos'));
-  const seta = el('span', 'seta', '›');
-  seta.setAttribute('aria-hidden', 'true');
-  a.append(foto, info, seta);
+  a.addEventListener('click', () => rastrear('ver_fotos', { evento: e.nome, plataforma: e.plataforma || 'Outra', tipo_evento: e.tipo, data_evento: e.dataTxt, link_url: e.link }));
   return a;
 }
 
-function desenhar(){
-  const tipos = ['Todos', ...new Set(eventos.map(e => e.tipo))];
-  $('chips').hidden = tipos.length < 3;
-  $('chips').replaceChildren(...tipos.map(t => {
-    const b = el('button', 'chip', t);
-    b.type = 'button'; b.setAttribute('aria-pressed', t === tipo);
-    b.onclick = () => { tipo = t; desenhar(); [...$('chips').children].find(c => c.textContent === t).focus(); };
+/* ---------- dados ---------- */
+function montar(linhas){
+  const cab = (linhas[0] || []).map(normalizar), iCidade = cab.indexOf("cidade");
+  const iImagem = cab.includes("imagem") ? cab.indexOf("imagem") : 5;
+  return linhas.map(l => ({
+    data: paraData(l[0]), dataTxt: (l[0] || '').trim(), nome: (l[1] || '').trim(), tipo: (l[2] || '').trim() || 'Evento',
+    plataforma: (l[3] || '').trim(), link: (l[4] || '').trim(), imagemPlanilha: urlImagem(l[iImagem]), cidade: (iCidade < 0 ? '' : l[iCidade] || '').trim()
+  })).filter(e => e.nome && e.data && /^https?:\/\//i.test(e.link))
+    .map(e => Object.assign(e, { cidade: e.cidade || CIDADES[chaveEvento(e)] || "" }))
+    .sort((a, b) => b.data - a.data);
+}
+
+async function csv(url){
+  const r = await fetch(url, { cache: 'no-store' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return lerCSV(await r.text());
+}
+
+async function carregar(){
+  /* desenha já com a lista embutida; refaz só se a planilha ou as fotos trouxerem algo diferente */
+  let atual = '';
+  const mostrar = (fotos, eventos) => {
+    const chave = JSON.stringify([fotos, eventos]);
+    if (chave === atual) return;
+    atual = chave; miniaturas = fotos; todos = eventos;
+    desenharFatias(); desenharFiltros(); desenharLista();
+  };
+  const reserva = montar(EVENTOS_RESERVA);
+  mostrar(MINIATURAS_RESERVA, reserva);
+  const [fotos, linhas] = await Promise.all([
+    fetch('miniaturas/lista.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : MINIATURAS_RESERVA).catch(() => MINIATURAS_RESERVA),
+    csv(PLANILHA).catch(() => [])
+  ]);
+  const eventos = montar(linhas);
+  /* só as fotos usadas contam na comparação */
+  const usadas = {};
+  Object.keys(MINIATURAS_RESERVA).concat(Object.keys(fotos)).forEach(k => {
+    if (fotos[k] && (eventos.length ? eventos : reserva).some(e => chaveEvento(e) === k || slug(e.nome) === k)) usadas[k] = fotos[k];
+  });
+  mostrar(usadas, eventos.length ? eventos : reserva);
+}
+
+/* ---------- capa em fatias ---------- */
+function desenharFatias(){
+  const eventos = todos.filter(imagemDe).slice(0, MAX_FATIAS);
+  /* o mais recente fica na segunda posição e começa aberto, com corte dos dois lados */
+  if (eventos.length > 1) eventos.unshift(eventos.splice(1, 1)[0]);
+  const caixa = $('fatias');
+  caixa.textContent = '';
+  function abrir(b, e){
+    if (b.getAttribute('aria-pressed') === 'true') return;
+    caixa.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const d = e.data;
+    $('aberta').replaceChildren(
+      el('div', {}, [el('span', { class: 'nome', text: e.nome }), el('p', { text: [d.getDate() + ' de ' + d.toLocaleDateString('pt-BR', { month: 'long' }), e.cidade, e.tipo].filter(Boolean).join(' · ') })]),
+      linkAlbum(el('a', { class: 'btn', 'aria-label': 'Ver fotos de ' + e.nome, text: 'Ver fotos' }), e)
+    );
+  }
+  eventos.forEach((e, i) => {
+    const b = el('button', { type: 'button', class: 'fatia', style: '--i:' + i, 'aria-pressed': 'false', 'aria-label': 'Abrir evento: ' + e.nome });
+    /* a arte aparece inteira; a cópia desfocada preenche as sobras */
+    const fundo = foto(e), arte = foto(e);
+    fundo.className = 'fundo'; arte.className = 'arte';
+    arte.addEventListener('error', () => b.remove());
+    b.append(fundo, arte);
+    b.addEventListener('click', () => abrir(b, e));
+    b.addEventListener('pointerenter', ev => { if (ev.pointerType === 'mouse') abrir(b, e); });
+    caixa.appendChild(b);
+  });
+  const k = Math.min(1, eventos.length - 1);
+  if (k >= 0) abrir(caixa.children[k], eventos[k]);
+}
+
+/* ---------- álbuns ---------- */
+function desenharFiltros(){
+  $('filtros').replaceChildren(...['Todos', ...new Set(todos.map(e => e.tipo))].map(t => {
+    const b = el('button', { type: 'button', class: 'chip', 'aria-pressed': String(t === filtroTipo), text: PLURAL[t] || t });
+    b.addEventListener('click', () => {
+      filtroTipo = t;
+      $('filtros').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      desenharLista();
+    });
     return b;
   }));
-  const vistos = eventos.filter(e => (tipo === 'Todos' || e.tipo === tipo) && normalizar(e.nome + ' ' + e.tipo).includes(termo));
-  $('lista').replaceChildren(...vistos.map((e, i) => {
-    const li = el('li');
-    li.append(cartao(e, i === 0 && tipo === 'Todos' && !termo));
-    return li;
-  }));
-  $('aviso').hidden = vistos.length > 0;
-  $('aviso').textContent = 'Nenhum evento encontrado. Tente outro nome.';
 }
 
-async function baixar(url){
-  const r = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(10000) });
-  if (!r.ok) throw new Error('HTTP ' + r.status);
-  return r;
+function corte(e){
+  const c = el('span', { class: 'corte', 'aria-hidden': 'true' });
+  const riscos = () => c.replaceChildren(el('i'), el('i'), el('i'));
+  if (!imagemDe(e)){ riscos(); return c; }
+  const img = foto(e);
+  img.addEventListener('error', riscos);
+  c.appendChild(img);
+  return c;
 }
-async function carregarEventos(){
-  try {
-    eventos = montar(lerCSV(await (await baixar(BASE)).text()).slice(1));
-    if (!eventos.length) throw new Error('planilha sem eventos');
-  } catch (erro) {
-    console.warn('Planilha indisponível, usando a lista reserva:', erro.message);
-    eventos = montar(RESERVA);
-  }
+
+function seta(){
+  const t = document.createElement('template');
+  t.innerHTML = '<svg class="seta" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 14h22M14 4l10 10-10 10"/></svg>';
+  return t.content.firstChild;
 }
+
+function desenharLista(){
+  const t = normalizar(termo);
+  const achados = todos.filter(e => (filtroTipo === 'Todos' || e.tipo === filtroTipo) && normalizar(e.nome + ' ' + e.cidade + ' ' + e.tipo).includes(t));
+  $('lista').replaceChildren(...(achados.length ? achados.map(e => linkAlbum(el('a', { class: 'linha' }, [
+    dia(e.data),
+    el('span', {}, [el('span', { class: 'nome', text: e.nome }), el('span', { class: 'meta' }, [ehNovo(e) ? el('b', { text: 'Novo' }) : null, [e.cidade, e.tipo].filter(Boolean).join(' · ')])]),
+    corte(e), seta()
+  ]), e)) : [el('p', { class: 'vazio', text: 'Nenhum evento encontrado. Tente outro nome ou escolha Todos.' })]));
+}
+
+/* ---------- agenda ---------- */
 async function carregarAgenda(){
+  let linhas = [];
   try {
-    const linhas = lerCSV(await (await baixar(BASE + '&sheet=Agenda')).text());
-    /* se a aba não existir, o Google devolve a primeira: confere o cabeçalho */
-    if (normalizar(linhas[0][1]) !== 'horario') return;
-    const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
-    const lista = linhas.slice(1).map(l => ({ data: paraData(l[0]), hora: l[1], nome: l[2], cidade: l[3] }))
-      .filter(e => e.nome && e.data && e.data >= hoje).sort((a, b) => a.data - b.data);
-    $('agenda-lista').replaceChildren(...lista.map(e => {
-      const li = el('li'), txt = el('div');
-      txt.append(el('span', 'nome', e.nome), el('span', 'meta', [e.cidade, e.hora].filter(Boolean).join(' · ')));
-      li.append(el('b', '', e.data.getDate() + ' ' + MESES[e.data.getMonth()]), txt);
-      return li;
-    }));
-    $('agenda').hidden = !lista.length;
-  } catch (erro) { console.warn('Agenda indisponível:', erro.message); }
+    linhas = await csv(PLANILHA + '&sheet=Agenda');
+    /* se a aba não existir, o Google devolve a primeira aba */
+    if (normalizar((linhas.shift() || [])[1]) !== 'horario') linhas = [];
+  } catch (e) { linhas = []; }
+  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const lista = linhas.map(l => ({ data: paraData(l[0]), hora: (l[1] || '').trim(), nome: (l[2] || '').trim(), cidade: (l[3] || '').trim(), link: (l[5] || '').trim() }))
+    .filter(e => e.nome && e.data && e.data >= hoje).sort((a, b) => a.data - b.data);
+  if (!lista.length){
+    const a = el('a', { class: 'btn azul', href: 'https://www.instagram.com/ghiggifotos/', target: '_blank', rel: 'noopener', text: 'Seguir no Instagram' });
+    $('datas').className = 'sem';
+    $('datas').replaceChildren(el('p', { text: 'As próximas datas ainda não saíram. Acompanhe pelo Instagram.' }), a);
+    return;
+  }
+  $('datas').className = 'datas';
+  $('datas').replaceChildren(...lista.map(e => {
+    let nome = el('span', { class: 'nome', text: e.nome });
+    if (/^https?:\/\//i.test(e.link)){
+      nome = el('a', { class: 'nome', href: e.link, target: '_blank', rel: 'noopener', text: e.nome });
+      nome.addEventListener('click', () => rastrear('agenda_click', { evento: e.nome, cidade: e.cidade, link_url: e.link }));
+    }
+    return el('div', {}, [dia(e.data), nome, el('span', { text: [e.cidade, e.hora ? 'largada ' + e.hora : ''].filter(Boolean).join(' · ') })]);
+  }));
 }
 
-document.querySelectorAll('[data-insta]').forEach(a => {
-  a.href = 'https://www.instagram.com/' + INSTAGRAM + '/';
-  a.querySelector('span').textContent += ' @' + INSTAGRAM;
+/* ---------- busca e contato ---------- */
+let timerBusca;
+$('busca').addEventListener('input', ev => {
+  termo = ev.target.value; desenharLista();
+  clearTimeout(timerBusca);
+  const t = termo.trim();
+  if (t.length >= 3) timerBusca = setTimeout(() => rastrear('search', { search_term: t }), 1500);
 });
-$('busca').addEventListener('input', ev => { termo = normalizar(ev.target.value); if (eventos.length) desenhar(); });
+$('form-busca').addEventListener('submit', ev => { ev.preventDefault(); $('albuns').scrollIntoView(); });
+document.addEventListener('click', ev => {
+  const a = ev.target.closest('a[href*="wa.me"], a[href*="instagram.com/ghiggifotos"]');
+  if (a) rastrear('contato', { canal: a.href.includes('wa.me') ? 'WhatsApp' : 'Instagram', local: a.closest('section,footer,header')?.id || 'pagina', link_url: a.href });
+});
+
+carregar();
 carregarAgenda();
-Promise.all([
-  carregarEventos(),
-  baixar('miniaturas/lista.json').then(r => r.json()).then(j => { miniaturas = j; }).catch(() => {})
-]).then(desenhar);
 </script>
 </body>
 </html>
