@@ -1,23 +1,20 @@
-# ghiggifotos · Layout "Fatias"
+# ghiggifotos · Design do site
 
-Fotos em cortes diagonais, todos na mesma inclinação. Uma fatia abre por vez.
+Fundo branco, pouca cor, foto e capas em destaque.
 
 ## Cores
-- Azul Elétrico `#2F8CFF`: fundo da capa e da faixa de organizadores. Texto em cima dele é sempre Asfalto.
-- Asfalto `#16191C`: letras, botões, agenda e rodapé.
-- Neblina `#F7F5F0`: fundo da lista de álbuns.
-- Concreto `#A3A9AE`: assinatura no rodapé.
-- Nunca usar azul em texto pequeno sobre fundo claro.
+- Branco: fundo. Tinta `#16191C`: textos, filtro ativo e rodapé.
+- Azul `#2F8CFF`: só no símbolo, no botão principal e na etiqueta "Novo". O texto sobre ele é Tinta.
+- Cinza `#5B636A`: texto de apoio. `#F4F5F6`: botões secundários.
 
 ## Letra
-Archivo. Títulos, datas e nomes: peso 900, largura 125%, caixa alta. No celular, nomes da lista em largura 100%. Texto: 400 a 700, 17px.
+Archivo, largura normal, sem caixa alta. Título do topo: até 52px. Seções: até 30px. Nome do evento: 17px. Texto: 16px.
 
 ## Formas
-- Inclinação única: `--ang: -11deg` (fatias, recortes da lista e riscos). Botões e filtros usam a mesma ideia em `clip-path`.
-- Sem cantos arredondados, sombras ou degradês.
+- Um único corte diagonal, na foto do topo (`miniaturas/topo.jpg`; trocar o arquivo troca a foto).
+- Capas em 7:5, cantos de 12px, todas do mesmo tamanho, sem nada por cima.
 
 ## Regras
-- Capa: 5 eventos mais recentes com imagem; o mais recente começa aberto. A arte do evento aparece inteira, com cópia desfocada nas sobras. Nome, data, cidade e botão ficam abaixo dela.
-- Lista: data, nome, cidade, tipo e capa do evento; sem capa, mostra três riscos.
-- Agenda sem datas futuras mostra o convite para o Instagram.
-- Movimento desligado para quem pede menos animação.
+- Lista: 12 álbuns e o botão "Ver mais álbuns". 4 colunas no computador, 2 no tablet e no celular.
+- Abaixo da capa: nome, data e cidade.
+- Agenda só aparece quando há datas futuras na planilha.
