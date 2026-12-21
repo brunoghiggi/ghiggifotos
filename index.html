@@ -100,10 +100,8 @@ section{padding:clamp(40px,5vw,72px) var(--lado) 0}
 .datas .nome{margin-top:6px}
 .datas a.nome:hover{text-decoration:underline;text-underline-offset:4px}
 
-footer{margin-top:clamp(56px,6vw,88px);background:#0E1012;color:#fff;padding:clamp(40px,4vw,60px) var(--lado) 28px}
-.org{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
-.org p{margin:8px 0 0;color:#B8BEC3;max-width:52ch}
-.fim{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;margin-top:clamp(36px,4vw,56px);padding-top:20px;border-top:1px solid var(--linha);color:#B8BEC3;font-size:15px}
+footer{margin-top:clamp(56px,6vw,88px);background:#0E1012;color:#fff;padding:24px var(--lado)}
+.fim{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;color:#B8BEC3;font-size:15px}
 .fim nav{display:flex;gap:24px}
 .fim a{padding:10px 0;font-weight:600;color:#fff}
 .fim a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -144,7 +142,7 @@ footer{margin-top:clamp(56px,6vw,88px);background:#0E1012;color:#fff;padding:cla
   </div>
   <div class="foto-topo"><img src="miniaturas/topo.jpg" alt="Corredora em estrada de terra ao lado de um vinhedo"></div>
   <nav class="menu" aria-label="Principal">
-    <a href="#albuns">Álbuns</a><a href="#agenda" id="menu-agenda" hidden>Próximos eventos</a><a href="#organizadores">Organizadores</a>
+    <a href="#albuns">Álbuns</a><a href="#agenda" id="menu-agenda" hidden>Próximos eventos</a>
     <a class="fixo" href="https://www.instagram.com/ghiggifotos/" target="_blank" rel="noopener">Instagram</a>
   </nav>
 </header>
@@ -162,13 +160,9 @@ footer{margin-top:clamp(56px,6vw,88px);background:#0E1012;color:#fff;padding:cla
   </section>
 </main>
 
-<footer id="organizadores">
-  <div class="org">
-    <div><h2>Organiza um evento?</h2><p>Leve a ghiggifotos para a sua prova: fotos dos atletas, com o álbum pronto para venda.</p></div>
-    <a class="btn" href="https://wa.me/5554991545485" target="_blank" rel="noopener">Falar no WhatsApp</a>
-  </div>
+<footer id="rodape">
   <div class="fim"><span>ghiggifotos, por Bruno Ghiggi</span>
-    <nav aria-label="Contato"><a href="https://www.instagram.com/ghiggifotos/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/5554991545485" target="_blank" rel="noopener">WhatsApp</a></nav></div>
+    <nav aria-label="Contato"><a href="https://www.instagram.com/ghiggifotos/" target="_blank" rel="noopener">Instagram</a></nav></div>
 </footer>
 
 <script>
@@ -485,8 +479,8 @@ $('busca').addEventListener('input', ev => {
 $('btn-mais').addEventListener('click', () => { limite += 12; desenharLista(); });
 $('form-busca').addEventListener('submit', ev => { ev.preventDefault(); $('albuns').scrollIntoView(); });
 document.addEventListener('click', ev => {
-  const a = ev.target.closest('a[href*="wa.me"], a[href*="instagram.com/ghiggifotos"]');
-  if (a) rastrear('contato', { canal: a.href.includes('wa.me') ? 'WhatsApp' : 'Instagram', local: a.closest('section,footer,header')?.id || 'pagina', link_url: a.href });
+  const a = ev.target.closest('a[href*="instagram.com/ghiggifotos"]');
+  if (a) rastrear('contato', { canal: 'Instagram', local: a.closest('section,footer,header')?.id || 'pagina', link_url: a.href });
 });
 
 carregar();
