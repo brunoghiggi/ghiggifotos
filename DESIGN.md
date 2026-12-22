@@ -10,6 +10,9 @@ Fundo preto, pouca cor, foto e capas em destaque.
 ## Letra
 Archivo, largura normal, sem caixa alta. Título do topo: até 52px. Destaque: até 40px. Seções: até 30px. Nome do evento: 17px. Texto: 16px.
 
+## Símbolo
+Câmera branca com o G azul (`#0D3B8C`) no lugar da lente e duas câmeras azuis atrás, como rastro. No ícone da aba: câmera azul com G branco.
+
 ## Formas
 - Um único corte diagonal, na foto do topo (`miniaturas/topo.jpg`; trocar o arquivo troca a foto).
 - Capas em 7:5, cantos de 12px, todas do mesmo tamanho, sem nada por cima.
