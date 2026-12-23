@@ -99,6 +99,7 @@ section{padding:clamp(40px,5vw,72px) var(--lado) 0}
 
 .datas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin-top:22px}
 .datas div{padding:18px 20px;border-radius:12px;background:var(--suave)}
+.datas .arte{margin-bottom:16px}
 .datas strong{font-size:22px;letter-spacing:-.02em}
 .datas .nome{margin-top:6px}
 .datas a.nome:hover{text-decoration:underline;text-underline-offset:4px}
@@ -196,7 +197,8 @@ const EVENTOS_RESERVA = [
   ["6/12/2026","2ª Corrida e Caminhada de Natal de Montenegro","Corrida","Fotto","https://www.fotto.com.br/2-corrida-e-caminhada-de-natal-de-montenegro/e/500862"],
   ["12/12/2026","Corrida Noturna Unimed Serra Gaúcha","Corrida","Fotto","https://www.fotto.com.br/corrida-noturna-unimed-serra-gaucha/e/465712"],
   ["13/12/2026","3º Pedal Entre Trilhos e Túneis","Bike","Fotto","https://www.fotto.com.br/3-pedal-entre-trilhos-e-tuneis/e/465775"],
-  ["19/12/2026","2ª Copa Nova Prata de Esportes de Contato","Artes Marciais","Banlek","https://banlek.com/album/2d52b2"],];
+  ["19/12/2026","2ª Copa Nova Prata de Esportes de Contato","Artes Marciais","Banlek","https://banlek.com/album/2d52b2"],
+  ["31/12/2026","51ª Rústica de Carlos Barbosa","Corrida","Fotto",""],];
 const MINIATURAS_RESERVA =
 {
   "2026-11-08-10-milhas-borbulhantes": "10-milhas-borbulhantes.jpg",
@@ -211,12 +213,14 @@ const MINIATURAS_RESERVA =
   "2026-11-28-corrida-e-caminhada-sest-senat-bento-goncalves": "sest-senat-bento.jpg",
   "2026-12-19-2-copa-nova-prata-de-esportes-de-contato": "copa-nova-prata.jpg",
   "2026-10-20-treinao-outubro-rosa": "treinao-outubro-rosa-capa.jpg",
-  "2026-10-11-1-desafio-entre-trilhos-e-fe": "desafio-entre-trilhos-e-fe.jpg"
+  "2026-10-11-1-desafio-entre-trilhos-e-fe": "desafio-entre-trilhos-e-fe.jpg",
+  "2026-12-31-51-rustica-de-carlos-barbosa": "rustica-carlos-barbosa.jpg"
 };
 
 /* Cidade de cada evento, tirada da página do álbum. Se a primeira aba da planilha
    tiver uma coluna "Cidade", o valor de lá tem prioridade. */
 const CIDADES = {
+  '2026-12-31-51-rustica-de-carlos-barbosa': 'Carlos Barbosa',
   '2026-12-19-2-copa-nova-prata-de-esportes-de-contato': 'Nova Prata',
   '2026-12-13-3-pedal-entre-trilhos-e-tuneis': 'Dois Lajeados',
   '2026-12-12-corrida-noturna-unimed-serra-gaucha': 'Caxias do Sul',
@@ -457,7 +461,7 @@ function desenharProximos(){
   /* junta as duas abas; o que já virou álbum ou se repete fica fora */
   const lista = proximos.map(e => {
     const a = agenda.find(x => mesmoEvento(x, e)) || {};
-    return { data: e.data, nome: e.nome, hora: a.hora, cidade: e.cidade || a.cidade, link: e.link || a.link };
+    return { data: e.data, nome: e.nome, hora: a.hora, cidade: e.cidade || a.cidade, link: e.link || a.link, imagem: imagemDe(e) };
   }).concat(agenda.filter(a => !proximos.concat(todos).some(e => mesmoEvento(a, e)))).sort((a, b) => a.data - b.data);
   $('agenda').hidden = $('menu-agenda').hidden = !lista.length;   /* sem datas futuras, a seção não aparece */
   $('datas').replaceChildren(...lista.map(e => {
@@ -467,7 +471,13 @@ function desenharProximos(){
       nome.addEventListener('click', () => rastrear('agenda_click', { evento: e.nome, cidade: e.cidade, link_url: e.link }));
     }
     const dia = +e.data === +hoje() ? 'Hoje' : quando(e.data, e.data.getFullYear() !== hoje().getFullYear());
-    return el('div', {}, [el('strong', { text: dia }), nome, el('span', { class: 'meta', text: [e.cidade, e.hora ? 'largada ' + e.hora : ''].filter(Boolean).join(' · ') })]);
+    let arte = null;
+    if (e.imagem){
+      const img = el('img', { src: e.imagem, alt: '', decoding: 'async', loading: 'lazy' });
+      arte = el('span', { class: 'arte' }, [img]);
+      img.addEventListener('error', () => arte.remove());
+    }
+    return el('div', {}, [arte, el('strong', { text: dia }), nome, el('span', { class: 'meta', text: [e.cidade, e.hora ? 'largada ' + e.hora : ''].filter(Boolean).join(' · ') })]);
   }));
 }
 

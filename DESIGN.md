@@ -21,4 +21,4 @@ Câmera branca com o G azul (`#0D3B8C`) no lugar da lente e duas câmeras azuis 
 - Último evento: o álbum mais recente, em tamanho grande acima da lista. Só se repete na lista com busca ou filtro.
 - Lista: 12 álbuns e o botão "Ver mais álbuns". 4 colunas no computador, 2 no tablet e no celular.
 - Abaixo da capa: nome, data e cidade.
-- Data futura (ou hoje, ainda sem link) vai para "Próximos eventos", que some quando está vazio. Data inexistente não é exibida.
+- Data futura (ou hoje, ainda sem link) vai para "Próximos eventos", que some quando está vazio. Se o evento tiver capa, ela aparece no topo do cartão. Data inexistente não é exibida.
