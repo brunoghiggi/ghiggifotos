@@ -18,6 +18,7 @@ Câmera branca com o G azul (`#0D3B8C`) no lugar da lente e duas câmeras azuis 
 - Capas em 7:5, cantos de 12px, todas do mesmo tamanho, sem nada por cima.
 
 ## Regras
+- Ordem da página: último evento, próximos eventos, álbuns.
 - Último evento: o álbum mais recente, em tamanho grande acima da lista. Só se repete na lista com busca ou filtro.
 - Lista: 12 álbuns e o botão "Ver mais álbuns". 4 colunas no computador, 2 no tablet e no celular.
 - Abaixo da capa: nome, data e cidade.

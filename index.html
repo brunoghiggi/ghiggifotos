@@ -146,21 +146,21 @@ footer{margin-top:clamp(56px,6vw,88px);background:#0E1012;color:#fff;padding:24p
   </div>
   <div class="foto-topo"><img src="miniaturas/topo.jpg" alt="Corredora em estrada de terra ao lado de um vinhedo"></div>
   <nav class="menu" aria-label="Principal">
-    <a href="#albuns">Álbuns</a><a href="#agenda" id="menu-agenda" hidden>Próximos eventos</a>
+    <a href="#agenda" id="menu-agenda" hidden>Próximos eventos</a><a href="#albuns">Álbuns</a>
     <a class="fixo" href="https://www.instagram.com/ghiggifotos/" target="_blank" rel="noopener">Instagram</a>
   </nav>
 </header>
 
 <main>
   <section id="ultimo" aria-label="Último evento" hidden></section>
+  <section id="agenda" aria-labelledby="t-agenda" hidden>
+    <h2 id="t-agenda">Próximos eventos</h2>
+    <div class="datas" id="datas"></div>
+  </section>
   <section id="albuns" aria-labelledby="t-albuns">
     <div class="cab"><h2 id="t-albuns">Álbuns</h2><div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo"></div></div>
     <div class="grade" id="lista"></div>
     <div class="mais" id="mais" hidden><button class="btn" type="button" id="btn-mais">Ver mais álbuns</button></div>
-  </section>
-  <section id="agenda" aria-labelledby="t-agenda" hidden>
-    <h2 id="t-agenda">Próximos eventos</h2>
-    <div class="datas" id="datas"></div>
   </section>
 </main>
 
@@ -220,6 +220,8 @@ const MINIATURAS_RESERVA =
 /* Cidade de cada evento, tirada da página do álbum. Se a primeira aba da planilha
    tiver uma coluna "Cidade", o valor de lá tem prioridade. */
 const CIDADES = {
+  '2027-01-31-corrida-de-aniversario-sicoob-veranopolis': 'Veranópolis',
+  '2027-01-17-rustica-e-caminhada-da-7-festa-do-pessego': 'Pinto Bandeira',
   '2026-12-31-51-rustica-de-carlos-barbosa': 'Carlos Barbosa',
   '2026-12-19-2-copa-nova-prata-de-esportes-de-contato': 'Nova Prata',
   '2026-12-13-3-pedal-entre-trilhos-e-tuneis': 'Dois Lajeados',
